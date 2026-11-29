@@ -136,6 +136,7 @@ python audit.py    # independent check with ground-truth permutations
 
 - [Round 1 · How deep must the interaction rules go?](ROUND1.md) — the board's own machine gives the depth Astra's reader needs, and where no depth exists.
 - [Round 2 · When can a subsequence reader close?](ROUND2.md) — exact term length for Astra's reader (2 and 3, matching its experiments); an affine-substitution reader for the boards where no subsequence reader ever closes.
+- [Round 3 · Is the lamp-reading board a wall?](ROUND3.md) — it keeps no fold of its configurations and contains a 3-cycle, so it holds all even permutations: any exact reader needs the truth table (N−2 probes; 7 of 8 checked exhaustively, against 4 for the foldable board).
 
 ## Next
 

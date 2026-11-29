@@ -1,0 +1,167 @@
+{
+ "boards": [
+  {
+   "board": "B2: switches move each other",
+   "switches": 2,
+   "configs": 8,
+   "transitive": true,
+   "folds": [
+    4
+   ],
+   "primitive": false,
+   "normal_form_bits": 10
+  },
+  {
+   "board": "C2: + switch 1 flips if switch 0 and lamp",
+   "switches": 2,
+   "configs": 8,
+   "transitive": true,
+   "folds": [],
+   "primitive": true,
+   "three_cycle": {
+    "word_length": 30,
+    "power": 2,
+    "samples": 12
+   },
+   "contains": "all permutations",
+   "log2_programs": 15.3,
+   "min_probes_any_reader": 7
+  },
+  {
+   "board": "B3: switches move each other",
+   "switches": 3,
+   "configs": 16,
+   "transitive": true,
+   "folds": [
+    8
+   ],
+   "primitive": false,
+   "normal_form_bits": 19
+  },
+  {
+   "board": "C3: + switch 1 flips if switch 0 and lamp",
+   "switches": 3,
+   "configs": 16,
+   "transitive": true,
+   "folds": [],
+   "primitive": true,
+   "three_cycle": {
+    "word_length": 30,
+    "power": 20,
+    "samples": 10
+   },
+   "contains": "all even permutations",
+   "log2_programs": 43.3,
+   "min_probes_any_reader": 14
+  },
+  {
+   "board": "B4: switches move each other",
+   "switches": 4,
+   "configs": 32,
+   "transitive": true,
+   "folds": [
+    16
+   ],
+   "primitive": false,
+   "normal_form_bits": 31
+  },
+  {
+   "board": "C4: + switch 1 flips if switch 0 and lamp",
+   "switches": 4,
+   "configs": 32,
+   "transitive": true,
+   "folds": [],
+   "primitive": true,
+   "three_cycle": {
+    "word_length": 30,
+    "power": 29,
+    "samples": 20
+   },
+   "contains": "all even permutations",
+   "log2_programs": 116.7,
+   "min_probes_any_reader": 30
+  },
+  {
+   "board": "B5: switches move each other",
+   "switches": 5,
+   "configs": 64,
+   "transitive": true,
+   "folds": [
+    32
+   ],
+   "primitive": false,
+   "normal_form_bits": 46
+  },
+  {
+   "board": "C5: + switch 1 flips if switch 0 and lamp",
+   "switches": 5,
+   "configs": 64,
+   "transitive": true,
+   "folds": [],
+   "primitive": true,
+   "three_cycle": {
+    "word_length": 30,
+    "power": 779,
+    "samples": 28
+   },
+   "contains": "all even permutations",
+   "log2_programs": 295.0,
+   "min_probes_any_reader": 62
+  }
+ ],
+ "exhaustive_2_switches": {
+  "B2: switches move each other": {
+   "programs": 384,
+   "min_probes": 4,
+   "a_minimal_set": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "drop_one_probe_fooled_by": [
+    "F{0,1}"
+   ]
+  },
+  "C2: + switch 1 flips if switch 0 and lamp": {
+   "programs": 40320,
+   "min_probes": 7,
+   "a_minimal_set": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "drop_one_probe_fooled_by": [
+    "C0>1",
+    "C1>0",
+    "T0,L>1",
+    "C1>0",
+    "C0>1"
+   ]
+  }
+ },
+ "regime2_equivalence": [
+  {
+   "switches": 4,
+   "pairs": 100,
+   "truly_equal": 50,
+   "normal_form_agrees": 100
+  },
+  {
+   "switches": 6,
+   "pairs": 100,
+   "truly_equal": 50,
+   "normal_form_agrees": 100
+  },
+  {
+   "switches": 8,
+   "pairs": 100,
+   "truly_equal": 50,
+   "normal_form_agrees": 100
+  }
+ ]
+}
