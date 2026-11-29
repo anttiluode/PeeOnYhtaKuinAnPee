@@ -20,22 +20,28 @@ configuration space, length by length. When the span hits zero, the reader
 can close. When the span stops shrinking while still nonzero, no finite set
 of subsequence terms is ever complete.
 
-| board | longest term, lamp stream | longest term, full behaviour |
-|---|---|---|
-| A1 one movable switch | **2** | 3 |
-| A2 two movable switches | **3** | 5 |
-| A3 three movable, pair gates | 3 | 6 |
-| A4 three movable, triple gates | 4 | 7 |
-| B1 + one switch moves another | 4 | 7 |
-| B2 + switches move each other both ways | **never** | never |
-| C + a switch move reads the lamp | never | never |
-| D three switches, all conditional moves | never | never |
+| board | lamp stream | all output bits | one-hot endpoint ("did it end in state c?") |
+|---|---|---|---|
+| A1 one movable switch | **2** | 2 | 3 |
+| A2 two movable switches | **3** | 3 | 5 |
+| A3 three movable, pair gates | 3 | 3 | 6 |
+| A4 three movable, triple gates | 4 | 4 | 7 |
+| B1 + one switch moves another | 4 | – | 7 |
+| B2 + switches move each other both ways | **never** | – | never |
+| C + a switch move reads the lamp | never | – | never |
+| D three switches, all conditional moves | never | – | never |
 
 The lamp-stream column is exactly what Astra found by experiment: pairs
 suffice with one switch, and triples are needed and sufficient with two.
 
-The full-behaviour column is longer. A reader that also had to predict where
-the switches end up would need length-5 terms on the two-switch board.
+**Correction (from Astra's code comparison, confirmed here).** The
+one-hot column asks "did the machine end in this exact configuration?",
+which mixes the bits and needs longer terms. Reading the output bits
+directly, the switch bits need length 1 and all bits together need only
+the lamp's length (checked for A1–A4). Both encodings carry the same
+information, yet the expansion needed to produce them differs: the
+question asked of the machine changes the work, not just the machine.
+("–" means not computed.)
 
 On B2, C and D the products never die out (span size 22, 49 and 103
 forever). Astra's reader would keep finding new corrections at every length.

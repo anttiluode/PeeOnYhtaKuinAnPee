@@ -4,6 +4,8 @@
 
 Open **[index.html](index.html)** in a browser (works offline; it reads `results/receipt.js`).
 
+**Full write-up of the day: [WRITEUP.md](WRITEUP.md)** — the normalizer rediscovered from search, interaction depth, when subsequence readers close, and the wall.
+
 ## The question
 
 SmallSymbolicSolver learned macros: shortcuts through a search space. The
