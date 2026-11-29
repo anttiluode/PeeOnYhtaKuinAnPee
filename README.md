@@ -52,9 +52,10 @@ The learned tracker rule: *a token on a goes to b, on b goes to a, otherwise
 stays.* The learner also found that the parity bit replaces the last two
 trackers, at both sizes, so the reader tracks all but two tokens.
 
-At 5 wires it met six 6-state folds it could not describe (these are the
-symmetric group's unusual action on 6 points). The fold is real, but there are
-no wire names for it, so the learner leaves it behind.
+At 5 wires it met six 6-state folds it could not describe. These are the
+cosets of the six index-6 subgroups of S₅ (Frobenius groups of order 20),
+the action behind the exotic embedding S₅ → S₆. The fold is real, but there
+are no wire names for it, so the learner leaves it behind.
 
 **Self-check at 6 wires.** The learner explored the 6-wire world by search
 alone (720 states, 259k expansions). The reader compiled at 4 wires gave 720
@@ -105,8 +106,10 @@ table.
 - The rewrite moves are supplied.
 - The two description shapes are supplied. The learner chooses between them
   and fits the rule, but did not invent the shape language.
-- "Track all but two" is extrapolated from 4 and 5 wires. It is checked at 6
-  by search and scored up to 24, not proved for all sizes.
+- "Track all but two" is extrapolated from 4 and 5 wires by the learner, but
+  it is a theorem for every n ≥ 2 (pointed out by Gemini): once n−2 tokens
+  are placed, two slots remain, the two ways to fill them differ by one swap,
+  and parity picks one.
 - This world's word problem is in P and the answer was known in advance. The
   result shows a normalizer can be recovered from search; it says nothing
   about NP-hard worlds.
