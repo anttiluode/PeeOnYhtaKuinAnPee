@@ -1,0 +1,711 @@
+{
+ "worlds": [
+  {
+   "name": "A1: one movable bit (Astra exp 2a)",
+   "buttons": [
+    "X0",
+    "F{}",
+    "F{0}",
+    "F{1}",
+    "F{0,1}"
+   ],
+   "configs": 8,
+   "machine_states": 32,
+   "series": [
+    32,
+    4,
+    1
+   ],
+   "class": 2,
+   "cpu_s": 0.001,
+   "deepest_interactions": [
+    {
+     "nested": [
+      "X0",
+      "F{0}"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X0",
+      "F{0,1}"
+     ],
+     "equals": "F{1}"
+    },
+    {
+     "nested": [
+      "F{0}",
+      "X0"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "F{0,1}",
+      "X0"
+     ],
+     "equals": "F{1}"
+    }
+   ],
+   "one_level_shallower": [],
+   "rule_fit": {
+    "i in S": [
+     "F_(S minus i)"
+    ],
+    "i not in S": [
+     "identity"
+    ]
+   },
+   "same_kind_commute": true
+  },
+  {
+   "name": "A2: two movable bits (Astra exp 2b)",
+   "buttons": [
+    "X0",
+    "X1",
+    "F{}",
+    "F{0}",
+    "F{1}",
+    "F{0,1}"
+   ],
+   "configs": 8,
+   "machine_states": 64,
+   "series": [
+    64,
+    8,
+    2,
+    1
+   ],
+   "class": 3,
+   "cpu_s": 0.001,
+   "deepest_interactions": [
+    {
+     "nested": [
+      "X0",
+      "F{0,1}",
+      "X1"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X1",
+      "F{0,1}",
+      "X0"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "F{0,1}",
+      "X0",
+      "X1"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "F{0,1}",
+      "X1",
+      "X0"
+     ],
+     "equals": "F{}"
+    }
+   ],
+   "one_level_shallower": [],
+   "rule_fit": {
+    "i in S": [
+     "F_(S minus i)"
+    ],
+    "i not in S": [
+     "identity"
+    ]
+   },
+   "same_kind_commute": true
+  },
+  {
+   "name": "A3: three movable, gates up to pairs",
+   "buttons": [
+    "X0",
+    "X1",
+    "X2",
+    "F{}",
+    "F{0}",
+    "F{1}",
+    "F{2}",
+    "F{0,1}",
+    "F{0,2}",
+    "F{1,2}"
+   ],
+   "configs": 16,
+   "machine_states": 1024,
+   "series": [
+    1024,
+    16,
+    2,
+    1
+   ],
+   "class": 3,
+   "cpu_s": 0.035,
+   "deepest_interactions": [
+    {
+     "nested": [
+      "X0",
+      "F{0,1}",
+      "X1"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X0",
+      "F{0,2}",
+      "X2"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X1",
+      "F{0,1}",
+      "X0"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X1",
+      "F{1,2}",
+      "X2"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X2",
+      "F{0,2}",
+      "X0"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X2",
+      "F{1,2}",
+      "X1"
+     ],
+     "equals": "F{}"
+    }
+   ],
+   "one_level_shallower": [],
+   "rule_fit": {
+    "i in S": [
+     "F_(S minus i)"
+    ],
+    "i not in S": [
+     "identity"
+    ]
+   },
+   "same_kind_commute": true
+  },
+  {
+   "name": "A4: three movable, gates up to triples",
+   "buttons": [
+    "X0",
+    "X1",
+    "X2",
+    "F{}",
+    "F{0}",
+    "F{1}",
+    "F{2}",
+    "F{0,1}",
+    "F{0,2}",
+    "F{1,2}",
+    "F{0,1,2}"
+   ],
+   "configs": 16,
+   "machine_states": 2048,
+   "series": [
+    2048,
+    128,
+    16,
+    2,
+    1
+   ],
+   "class": 4,
+   "cpu_s": 0.084,
+   "deepest_interactions": [
+    {
+     "nested": [
+      "X0",
+      "F{0,1,2}",
+      "X1",
+      "X2"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X0",
+      "F{0,1,2}",
+      "X2",
+      "X1"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X1",
+      "F{0,1,2}",
+      "X0",
+      "X2"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X1",
+      "F{0,1,2}",
+      "X2",
+      "X0"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X2",
+      "F{0,1,2}",
+      "X0",
+      "X1"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X2",
+      "F{0,1,2}",
+      "X1",
+      "X0"
+     ],
+     "equals": "F{}"
+    }
+   ],
+   "one_level_shallower": [],
+   "rule_fit": {
+    "i in S": [
+     "F_(S minus i)"
+    ],
+    "i not in S": [
+     "identity"
+    ]
+   },
+   "same_kind_commute": true
+  },
+  {
+   "name": "B1: + one conditional switch move",
+   "buttons": [
+    "X0",
+    "X1",
+    "F{}",
+    "F{0}",
+    "F{1}",
+    "F{0,1}",
+    "C0>1"
+   ],
+   "configs": 8,
+   "machine_states": 128,
+   "series": [
+    128,
+    16,
+    4,
+    2,
+    1
+   ],
+   "class": 4,
+   "cpu_s": 0.003,
+   "deepest_interactions": [
+    {
+     "nested": [
+      "X0",
+      "F{0,1}",
+      "C0>1",
+      "X0"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X0",
+      "C0>1",
+      "F{0,1}",
+      "X0"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "F{0,1}",
+      "X0",
+      "C0>1",
+      "X0"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "C0>1",
+      "X0",
+      "F{0,1}",
+      "X0"
+     ],
+     "equals": "F{}"
+    }
+   ],
+   "one_level_shallower": []
+  },
+  {
+   "name": "B2: + conditional moves both ways",
+   "buttons": [
+    "X0",
+    "X1",
+    "F{}",
+    "F{0}",
+    "F{1}",
+    "F{0,1}",
+    "C0>1",
+    "C1>0"
+   ],
+   "configs": 8,
+   "machine_states": 384,
+   "series": [
+    384,
+    96,
+    96
+   ],
+   "class": null,
+   "cpu_s": 0.012,
+   "deepest_interactions": [
+    {
+     "nested": [
+      "X0",
+      "F{0,1}",
+      "C0>1",
+      "X0"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X0",
+      "F{0,1}",
+      "C0>1",
+      "C1>0"
+     ],
+     "equals": "F{1}"
+    },
+    {
+     "nested": [
+      "X0",
+      "C0>1",
+      "F{0,1}",
+      "X0"
+     ],
+     "equals": "F{}"
+    },
+    {
+     "nested": [
+      "X0",
+      "C0>1",
+      "F{0,1}",
+      "C1>0"
+     ],
+     "equals": "F{1}"
+    }
+   ]
+  },
+  {
+   "name": "C: + a switch move that reads the lamp",
+   "buttons": [
+    "X0",
+    "X1",
+    "F{}",
+    "F{0}",
+    "F{1}",
+    "F{0,1}",
+    "C0>1",
+    "C1>0",
+    "T0,L>1"
+   ],
+   "configs": 8,
+   "machine_states": 40320,
+   "series": [
+    40320,
+    20160,
+    20160
+   ],
+   "class": null,
+   "cpu_s": 20.304,
+   "deepest_interactions": [
+    {
+     "nested": [
+      "X0",
+      "F{0}",
+      "T0,L>1",
+      "X0"
+     ],
+     "equals": "X1"
+    },
+    {
+     "nested": [
+      "X0",
+      "F{0}",
+      "T0,L>1",
+      "F{1}"
+     ],
+     "equals": "F{0}"
+    },
+    {
+     "nested": [
+      "X0",
+      "F{0}",
+      "T0,L>1",
+      "F{0,1}"
+     ],
+     "equals": "F{0}"
+    },
+    {
+     "nested": [
+      "X0",
+      "F{0}",
+      "T0,L>1",
+      "C1>0"
+     ],
+     "equals": "not a single button"
+    }
+   ]
+  }
+ ],
+ "rule_used_by_reader": {
+  "i in S": "F_(S minus i)",
+  "i not in S": "identity"
+ },
+ "readers": [
+  {
+   "addr_bits": 2,
+   "degree": 2,
+   "presses": 8,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 182,
+   "pairwise_errors": 18,
+   "errors_with_two_flips_before_gate": 18,
+   "reader_state_bits": 6,
+   "stream_bits": 8
+  },
+  {
+   "addr_bits": 2,
+   "degree": 2,
+   "presses": 64,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 106,
+   "pairwise_errors": 94,
+   "errors_with_two_flips_before_gate": 94,
+   "reader_state_bits": 6,
+   "stream_bits": 8
+  },
+  {
+   "addr_bits": 3,
+   "degree": 2,
+   "presses": 8,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 183,
+   "pairwise_errors": 17,
+   "errors_with_two_flips_before_gate": 17,
+   "reader_state_bits": 10,
+   "stream_bits": 16
+  },
+  {
+   "addr_bits": 3,
+   "degree": 2,
+   "presses": 64,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 101,
+   "pairwise_errors": 99,
+   "errors_with_two_flips_before_gate": 99,
+   "reader_state_bits": 10,
+   "stream_bits": 16
+  },
+  {
+   "addr_bits": 3,
+   "degree": 3,
+   "presses": 8,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 178,
+   "pairwise_errors": 22,
+   "errors_with_two_flips_before_gate": 22,
+   "reader_state_bits": 11,
+   "stream_bits": 16
+  },
+  {
+   "addr_bits": 3,
+   "degree": 3,
+   "presses": 64,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 35,
+   "pairwise_errors": 165,
+   "errors_with_two_flips_before_gate": 165,
+   "reader_state_bits": 11,
+   "stream_bits": 16
+  },
+  {
+   "addr_bits": 4,
+   "degree": 2,
+   "presses": 8,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 189,
+   "pairwise_errors": 11,
+   "errors_with_two_flips_before_gate": 11,
+   "reader_state_bits": 15,
+   "stream_bits": 32
+  },
+  {
+   "addr_bits": 4,
+   "degree": 2,
+   "presses": 64,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 111,
+   "pairwise_errors": 89,
+   "errors_with_two_flips_before_gate": 89,
+   "reader_state_bits": 15,
+   "stream_bits": 32
+  },
+  {
+   "addr_bits": 4,
+   "degree": 3,
+   "presses": 8,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 176,
+   "pairwise_errors": 24,
+   "errors_with_two_flips_before_gate": 24,
+   "reader_state_bits": 19,
+   "stream_bits": 32
+  },
+  {
+   "addr_bits": 4,
+   "degree": 3,
+   "presses": 64,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 10,
+   "pairwise_errors": 190,
+   "errors_with_two_flips_before_gate": 190,
+   "reader_state_bits": 19,
+   "stream_bits": 32
+  },
+  {
+   "addr_bits": 6,
+   "degree": 2,
+   "presses": 8,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 184,
+   "pairwise_errors": 16,
+   "errors_with_two_flips_before_gate": 16,
+   "reader_state_bits": 28,
+   "stream_bits": 128
+  },
+  {
+   "addr_bits": 6,
+   "degree": 2,
+   "presses": 64,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 100,
+   "pairwise_errors": 100,
+   "errors_with_two_flips_before_gate": 100,
+   "reader_state_bits": 28,
+   "stream_bits": 128
+  },
+  {
+   "addr_bits": 6,
+   "degree": 3,
+   "presses": 8,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 188,
+   "pairwise_errors": 12,
+   "errors_with_two_flips_before_gate": 12,
+   "reader_state_bits": 48,
+   "stream_bits": 128
+  },
+  {
+   "addr_bits": 6,
+   "degree": 3,
+   "presses": 64,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 13,
+   "pairwise_errors": 187,
+   "errors_with_two_flips_before_gate": 187,
+   "reader_state_bits": 48,
+   "stream_bits": 128
+  },
+  {
+   "addr_bits": 8,
+   "degree": 2,
+   "presses": 8,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 195,
+   "pairwise_errors": 5,
+   "errors_with_two_flips_before_gate": 5,
+   "reader_state_bits": 45,
+   "stream_bits": 512
+  },
+  {
+   "addr_bits": 8,
+   "degree": 2,
+   "presses": 64,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 108,
+   "pairwise_errors": 92,
+   "errors_with_two_flips_before_gate": 92,
+   "reader_state_bits": 45,
+   "stream_bits": 512
+  },
+  {
+   "addr_bits": 8,
+   "degree": 3,
+   "presses": 8,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 199,
+   "pairwise_errors": 1,
+   "errors_with_two_flips_before_gate": 1,
+   "reader_state_bits": 101,
+   "stream_bits": 512
+  },
+  {
+   "addr_bits": 8,
+   "degree": 3,
+   "presses": 64,
+   "cases": 200,
+   "collected_reader": 200,
+   "pairwise_reader": 46,
+   "pairwise_errors": 154,
+   "errors_with_two_flips_before_gate": 154,
+   "reader_state_bits": 101,
+   "stream_bits": 512
+  }
+ ]
+}

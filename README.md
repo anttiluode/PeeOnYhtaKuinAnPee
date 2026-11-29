@@ -132,6 +132,10 @@ python audit.py    # independent check with ground-truth permutations
 - every tracker and parity fold reads what it claims;
 - every eval label, recomputed.
 
+## Rounds
+
+- [Round 1 · How deep must the interaction rules go?](ROUND1.md) — the board's own machine gives the depth Astra's reader needs, and where no depth exists.
+
 ## Next
 
 Use the same loop on the F₂ matrix-multiplication flip graph from
