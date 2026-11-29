@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P on yhtä kuin NP?</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#fffdf8; --ink:#1d1c1a; --muted:#6c675e; --line:#d9d3c7;
+  --accent:#b4471f; --good:#2f7a4b; --bad:#9b2c2c; --dim:#c9c2b4;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141312; --panel:#1c1b19; --ink:#ece7dd; --muted:#a39d91; --line:#36332e;
+  --accent:#e2774a; --good:#6cc28f; --bad:#e07a7a; --dim:#4a463f;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans)}
+main{max-width:1120px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:44px;line-height:1.05;margin:0 0 6px;font-weight:600;letter-spacing:-.5px}
+h2{font-size:24px;margin:44px 0 8px;font-weight:600}
+.sub{color:var(--muted);font-size:19px;max-width:760px}
+.mono{font-family:var(--mono);font-size:13.5px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}
+@media (max-width:700px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stage{border-top:3px solid var(--accent);padding:10px 10px 12px;background:var(--panel);border-radius:0 0 8px 8px}
+.stage b{display:block;font-size:26px;font-family:var(--mono);font-weight:600}
+.stage span{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line);background:transparent;color:var(--ink);
+  border-radius:999px;padding:3px 9px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.sch{border-color:var(--accent)}
+.chip.pick::after{content:" ★";color:var(--accent)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select,button.btn{font:14px var(--mono);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500}
+.good{color:var(--good)} .bad{color:var(--bad)} .muted{color:var(--muted)}
+svg text{font-family:var(--mono)}
+.legend{font-size:14px;color:var(--muted)}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+ul{padding-left:20px} li{margin:4px 0}
+.verdict{font-family:var(--mono);font-size:15px;padding:8px 10px;border-radius:6px;border:1px solid var(--line);display:inline-block}
+</style>
+</head>
+<body>
+<main>
+<h1>P on yhtä kuin NP?</h1>
+<p class="sub">A learner that is given only local rewrite moves on swap-words. It searches, notices which words collide, folds the
+collisions into a finite machine, splits that machine into small independent pieces, describes the pieces without naming any
+wire — and ends up with a reader that no longer needs to search.</p>
+
+<div class="strip" id="strip"></div>
+
+<h2>1 · The machine it found by searching</h2>
+<p class="legend">Every dot is a state the learner discovered at 4 wires: a class of words its bounded rewrite search proved equal.
+Rings are distance from the empty word. Pick a congruence below — a way of folding the machine onto a smaller one that still
+respects every move — and the dots are coloured by the block they fall into. Orange-rimmed chips are factors it could describe
+without naming wires; ★ marks the ones it chose for the normalizer.</p>
+<div class="grid">
+  <div class="panel">
+    <svg id="cay" viewBox="0 0 560 560" width="100%" role="img" aria-label="Learned quotient graph"></svg>
+  </div>
+  <div class="panel">
+    <div class="legend">Congruences found (blocks per fold)</div>
+    <div class="chips" id="chips"></div>
+    <div id="factor"></div>
+  </div>
+</div>
+
+<h2>2 · A phase transition in learning</h2>
+<p class="legend">The machine only closes when the local search is strong enough to prove each one-step equality. Below a threshold
+nothing collides, every word becomes a new state, and exploration explodes until its cap. The threshold climbs fast with the
+number of wires — which is why the learner trains small and transfers a description instead.</p>
+<div class="panel scroll"><svg id="phase" viewBox="0 0 760 260" width="100%" role="img" aria-label="Closure versus search cap"></svg></div>
+
+<h2>3 · The compiled reader on held-out words</h2>
+<p class="legend">Trained at 4 wires, run on words over 6–24 wires with names it has never seen. Each coloured line is one token;
+vertical ticks are swaps. The reader follows the bright tokens with the learned rule and lets the parity bit pin down the
+two faint ones. Bounded search on the same pair is shown for comparison.</p>
+<div class="panel">
+  <div class="row">
+    <select id="selN"></select><select id="selK"></select>
+    <button class="btn" id="next">another case</button>
+    <span id="verdict" class="verdict"></span>
+  </div>
+  <div class="scroll"><svg id="braid" width="100%" role="img" aria-label="Token paths for two words"></svg></div>
+  <div id="caseinfo" class="legend"></div>
+</div>
+
+<h2>4 · Results</h2>
+<div class="panel scroll"><table id="res"></table></div>
+<p class="legend" id="foot"></p>
+
+<h2>5 · Ledger</h2>
+<div class="two">
+<div class="panel"><b>Learned from search</b><ul id="learned"></ul></div>
+<div class="panel"><b>Supplied or limited</b><ul id="supplied"></ul></div>
+</div>
+</main>
+
+<script src="results/receipt.js"></script>
+<script>
+const R = window.RECEIPT;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const hue = (i,k)=>`hsl(${Math.round(360*i/k+20)} 62% 52%)`;
+
+/* ---------- strip ---------- */
+const T = R.train;
+const stages = [
+  [T.quotient_states, "states found by colliding searches (" + T.explore.expansions + " expansions)"],
+  [T.moore_merged, "extra merges by future-equivalence"],
+  [T.congruences, "congruences: ways to fold it"],
+  [T.factorization.length, "factors chosen: " + T.factorization.map(f=>f.blocks).join(" + ") + " states"],
+  [R.eval.summary.reduce((a,g)=>a+g.normalizer_correct,0) + "/" + R.eval.summary.reduce((a,g)=>a+g.cases,0), "held-out pairs decided, up to 24 wires"],
+];
+const strip = document.getElementById("strip");
+stages.forEach(([b,s])=>{const d=document.createElement("div");d.className="stage";d.innerHTML=`<b>${b}</b><span>${s}</span>`;strip.appendChild(d);});
+
+/* ---------- quotient graph ---------- */
+const Q = R.quotient_train.quotient, C = R.quotient_train.congruences;
+const N = Q.reps.length, depth = Q.depth, maxD = Math.max(...depth);
+const syms = Object.keys(Q.delta[0]);
+const pos = new Array(N);
+const layers = [...Array(maxD+1)].map((_,d)=>[...Array(N).keys()].filter(i=>depth[i]===d));
+const radii = [0,105,185,250];
+let angle = new Array(N).fill(0);
+layers.forEach((L,d)=>{
+  if(d>0){
+    L.forEach(i=>{const par=[];for(let j=0;j<N;j++) if(depth[j]===d-1 && syms.some(s=>Q.delta[j][s]===i)) par.push(j);
+      const xs=par.map(j=>Math.cos(angle[j])).reduce((a,b)=>a+b,0), ys=par.map(j=>Math.sin(angle[j])).reduce((a,b)=>a+b,0);
+      angle[i]=Math.atan2(ys,xs);});
+    L.sort((a,b)=>angle[a]-angle[b]);
+  }
+  L.forEach((i,k)=>{ if(d>0) angle[i]=-Math.PI/2 + 2*Math.PI*k/L.length + d*0.21;
+    const r=radii[d]||(60*d); pos[i]=[280+r*Math.cos(angle[i]), 280+r*Math.sin(angle[i])];});
+});
+const cay = document.getElementById("cay");
+radii.slice(1,maxD+1).forEach(r=>el("circle",{cx:280,cy:280,r,fill:"none",stroke:css("--line"),"stroke-dasharray":"3 5"},cay));
+const gE = el("g",{},cay), gN = el("g",{},cay);
+const drawn = new Set();
+for(let i=0;i<N;i++) for(const s of syms){const j=Q.delta[i][s];const k=i<j?i+"-"+j:j+"-"+i;if(drawn.has(k))continue;drawn.add(k);
+  el("line",{x1:pos[i][0],y1:pos[i][1],x2:pos[j][0],y2:pos[j][1],stroke:css("--line"),"stroke-width":1},gE);}
+const dots = [];
+for(let i=0;i<N;i++){
+  const c = el("circle",{cx:pos[i][0],cy:pos[i][1],r:i===Q.start?15:12,stroke:css("--ink"),"stroke-width":i===Q.start?2.5:1},gN);
+  const t = el("title",{},c); t.textContent = Q.reps[i].length? Q.reps[i].map(s=>s.join("")).join(" · ") : "empty word";
+  dots.push(c);
+}
+
+/* ---------- congruence chips + factor view ---------- */
+const chips = document.getElementById("chips");
+let current = C.findIndex(c=>c.chosen && c.schema && c.schema.shape==="tracker");
+C.forEach((c,idx)=>{
+  const b=document.createElement("button");
+  b.className="chip"+(c.schema?" sch":"")+(c.chosen?" pick":"");
+  b.textContent = c.size;
+  b.title = c.schema ? (c.schema.shape==="tracker" ? "tracker from "+c.schema.start_wire : "uniform counter, order "+c.schema.order) : "no wire-free description";
+  b.onclick=()=>{current=idx;paint();};
+  chips.appendChild(b);
+});
+function paint(){
+  const c=C[current];
+  [...chips.children].forEach((b,i)=>b.classList.toggle("on",i===current));
+  dots.forEach((d,i)=>d.setAttribute("fill",hue(c.blocks[i],c.size)));
+  const f=document.getElementById("factor");
+  // factor transition table
+  const k=c.size, tbl=[...Array(k)].map(()=>({}));
+  for(let i=0;i<N;i++) for(const s of syms) tbl[c.blocks[i]][s]=c.blocks[Q.delta[i][s]];
+  let name = b => c.schema && c.schema.shape==="tracker" ? c.schema.naming[b] : "b"+b;
+  let h = `<p class="mono">${k} blocks of ${N/k} states</p>`;
+  if(c.schema && c.schema.shape==="tracker"){
+    const r=c.schema.rule;
+    h += `<p>Described as a <b>tracker</b>: each block is a wire name, and a swap <span class="mono">(a b)</span> acts by one rule
+      that never mentions which wires exist:</p><table><tr><th>block's wire is</th><th>goes to</th></tr>
+      <tr><td>a</td><td>${({first:"a",second:"b",self:"stays"})[r.first]}</td></tr>
+      <tr><td>b</td><td>${({first:"a",second:"b",self:"stays"})[r.second]}</td></tr>
+      <tr><td>neither</td><td>${({first:"a",second:"b",self:"stays"})[r.other]}</td></tr></table>
+      <p class="legend">Read in plain words: it follows the token that started on <span class="mono">${c.schema.start_wire}</span>.</p>`;
+  } else if(c.schema){
+    h += `<p>Described as a <b>uniform counter</b>: every swap does the same thing, cycling ${c.schema.states} states (order ${c.schema.order}). It is the parity of the word length.</p>`;
+  } else {
+    h += `<p class="muted">No description in the two shapes the learner may use. The fold is real — every move respects it — but this learner cannot say it without naming particular wires, so it cannot carry it to other sizes.</p>`;
+  }
+  h += `<div class="scroll"><table><tr><th>block</th>${syms.map(s=>`<th>${s.replace("|","")}</th>`).join("")}</tr>`+
+    tbl.map((row,b)=>`<tr><td><span style="color:${hue(b,k)}">●</span> ${name(b)}</td>${syms.map(s=>`<td>${name(row[s])}</td>`).join("")}</tr>`).join("")+`</table></div>`;
+  f.innerHTML=h;
+}
+paint();
+
+/* ---------- phase transition ---------- */
+(function(){
+  const svg=document.getElementById("phase"), W=760,H=260,L=60,Rm=20,Tp=20,B=40;
+  const caps=[...new Set(R.cap_sweep.map(r=>r.cap))];
+  const x=c=>L+(W-L-Rm)*(Math.log(c)-Math.log(caps[0]))/(Math.log(caps[caps.length-1])-Math.log(caps[0]));
+  const y=v=>Tp+(H-Tp-B)*(1-(Math.log10(v)-0.5)/(Math.log10(5000)-0.5));
+  [10,100,1000].forEach(v=>{el("line",{x1:L,x2:W-Rm,y1:y(v),y2:y(v),stroke:css("--line")},svg);
+    const t=el("text",{x:L-8,y:y(v)+4,"text-anchor":"end","font-size":11,fill:css("--muted")},svg);t.textContent=v;});
+  caps.forEach(c=>{const t=el("text",{x:x(c),y:H-B+18,"text-anchor":"middle","font-size":11,fill:css("--muted")},svg);t.textContent=c;});
+  const lab=el("text",{x:(W+L)/2,y:H-4,"text-anchor":"middle","font-size":11,fill:css("--muted")},svg);lab.textContent="search cap (expansions per proof attempt)";
+  const yl=el("text",{x:14,y:H/2,"font-size":11,fill:css("--muted"),transform:`rotate(-90 14 ${H/2})`,"text-anchor":"middle"},svg);yl.textContent="states when exploration stopped";
+  [4,5,6].forEach((n,k)=>{
+    const rows=R.cap_sweep.filter(r=>r.wires===n), col=hue(k,3);
+    el("polyline",{points:rows.map(r=>x(r.cap)+","+y(r.classes)).join(" "),fill:"none",stroke:col,"stroke-width":2},svg);
+    rows.forEach(r=>el("circle",{cx:x(r.cap),cy:y(r.classes),r:r.closed?5:3.5,fill:r.closed?col:css("--panel"),stroke:col,"stroke-width":2},svg));
+    const last=rows[rows.length-1];const t=el("text",{x:x(last.cap)-6,y:y(last.classes)-9,"text-anchor":"end","font-size":12,fill:col},svg);
+    t.textContent=`${n} wires → ${last.classes}`;
+  });
+})();
+
+/* ---------- compiled reader ---------- */
+const rule = R.compiled.rule, spare = R.compiled.spare;
+function step(p,a,b){const rel=p===a?"first":p===b?"second":"other";const o=rule[rel];return o==="first"?a:o==="second"?b:p;}
+function signature(word,wires){const tracked=wires.slice(0,Math.max(wires.length-spare,0));
+  return {pos:tracked.map(w=>word.reduce((p,s)=>step(p,s[0],s[1]),w)), parity:word.length%2, tracked};}
+const cases=R.eval.cases;
+const selN=document.getElementById("selN"), selK=document.getElementById("selK");
+[...new Set(cases.map(c=>c.wires))].forEach(n=>selN.add(new Option(n+" wires",n)));
+["equal","opposite_parity","same_parity"].forEach(k=>selK.add(new Option(k.replace("_"," "),k)));
+selN.value="10";
+let pick=0;
+function drawCase(){
+  const pool=cases.filter(c=>c.wires==selN.value && c.kind===selK.value);
+  const c=pool[pick%pool.length];
+  const wires=[...new Set(c.u.concat(c.v).flat())].sort();
+  const su=signature(c.u,wires), sv=signature(c.v,wires);
+  const same = JSON.stringify(su.pos)===JSON.stringify(sv.pos) && su.parity===sv.parity;
+  const svg=document.getElementById("braid"); svg.innerHTML="";
+  const n=wires.length, gap=Math.max(9, Math.min(18, 300/n)), colW=Math.max(5, Math.min(12, 900/Math.max(c.u.length,c.v.length)));
+  const blockH=n*gap+30, W=100+Math.max(c.u.length,c.v.length)*colW+140, H=2*blockH+20;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.minWidth=Math.min(W,1400)+"px";
+  const tracked=new Set(su.tracked);
+  [[c.u,"u",0,su],[c.v,"v",blockH+10,sv]].forEach(([word,name,y0,sig])=>{
+    const yw=i=>y0+20+i*gap, idx=Object.fromEntries(wires.map((w,i)=>[w,i]));
+    const t=el("text",{x:4,y:y0+12,"font-size":12,fill:css("--muted")},svg);t.textContent=name+" · "+word.length+" swaps";
+    wires.forEach((w,i)=>el("line",{x1:90,x2:90+word.length*colW+10,y1:yw(i),y2:yw(i),stroke:css("--line"),"stroke-width":1},svg));
+    wires.forEach((w,k)=>{ // path of token starting at w
+      let p=w, pts=[[90,yw(idx[p])]];
+      word.forEach((s,j)=>{const q=step(p,s[0],s[1]);const xx=90+j*colW+colW/2;
+        if(q!==p){pts.push([xx-colW/2,yw(idx[p])]);pts.push([xx+colW/2,yw(idx[q])]);} p=q;});
+      pts.push([90+word.length*colW+10,yw(idx[p])]);
+      const on=tracked.has(w);
+      el("polyline",{points:pts.map(a=>a.join(",")).join(" "),fill:"none",stroke:on?hue(k,n):css("--dim"),"stroke-width":on?1.8:1.2,opacity:on?0.95:0.8},svg);
+    });
+    wires.forEach((w,i)=>{const t=el("text",{x:86,y:yw(i)+4,"text-anchor":"end","font-size":Math.min(11,gap),fill:css("--muted")},svg);t.textContent=w.split("x")[1]?("x"+w.split("x")[1]):w;});
+    const ex=90+word.length*colW+20;
+    const tt=el("text",{x:ex,y:y0+12,"font-size":12,fill:css("--ink")},svg);tt.textContent="parity "+sig.parity;
+  });
+  const truth=c.truth;
+  const v=document.getElementById("verdict");
+  v.innerHTML=`reader: <b>${same?"equal":"different"}</b> <span class="${same===truth?"good":"bad"}">${same===truth?"✓":"✗"}</span>`;
+  document.getElementById("caseinfo").innerHTML=
+    `case ${c.id}: ${n} wires, ${c.u.length}+${c.v.length} swaps. Reader work ${c.normalizer_work} tracker steps. `+
+    `Bounded search, 96 expansions: <b>${c.search96}</b> (${c.search96_work} words built); 1000 expansions: <b>${c.search1000}</b> (${c.search1000_work} words built). `+
+    `Search can only prove equal; it never says “different”.`;
+}
+selN.onchange=selK.onchange=()=>{pick=0;drawCase();};
+document.getElementById("next").onclick=()=>{pick++;drawCase();};
+drawCase();
+
+/* ---------- results ---------- */
+const res=document.getElementById("res");
+res.innerHTML=`<tr><th>wires</th><th>kind</th><th>cases</th><th>reader correct</th><th>search 96 proved</th><th>search 1000 proved</th><th>reader work</th><th>search 1000 work</th></tr>`+
+  R.eval.summary.map(g=>`<tr><td>${g.wires}</td><td>${g.kind.replace("_"," ")}</td><td>${g.cases}</td>
+  <td class="good">${g.normalizer_correct}</td><td>${g.search96_proved}</td><td>${g.search1000_proved}</td>
+  <td>${g.normalizer_work.toLocaleString()}</td><td>${g.search1000_work.toLocaleString()}</td></tr>`).join("");
+const S=R.self_check;
+document.getElementById("foot").innerHTML=
+  `Work units: reader = tracker steps; search = candidate words built. Self-check before evaluation: the learner explored the
+  ${S.wires}-wire world by search alone (${S.states_found_by_search} states, ${S.explore_expansions.toLocaleString()} expansions) and the
+  reader compiled at 4 wires gave ${S.distinct_signatures} distinct signatures and misread ${S.edges_misread} of ${S.edges.toLocaleString()} edges.
+  Free-group boundary world: exploration ${R.free_group.open?"never closed":"closed"} (${R.free_group.raw_classes} states at the cap).`;
+
+/* ---------- ledger ---------- */
+const learned=[
+  `The ${T.quotient_states}-state machine at 4 wires and ${R.train5.quotient_states} at 5, from rewrite-search collisions only (${T.explore.expansions} and ${R.train5.explore.expansions} expansions).`,
+  `All ${T.congruences} folds at 4 wires and ${R.train5.congruences} at 5 (the auditor confirms these match the subgroup counts of the symmetric groups).`,
+  `Which folds can be said without naming wires: one 2-state counter and one tracker per wire. At 5 wires it also met six 6-state folds it could not describe.`,
+  `The cheapest separating set: ${T.factorization.filter(f=>f.shape==="tracker").length} trackers + the counter at 4 wires, ${R.train5.trackers_used} + counter at 5 — the parity bit replaces the last two trackers, at both sizes.`,
+  `One rule table for all trackers: a token on a goes to b, on b goes to a, otherwise stays.`,
+];
+const supplied=[
+  `The rewrite moves (cancel, slide with relabeling) — the same family as SmallSymbolicSolver.`,
+  `The two description shapes (uniform counter, wire-named tracker). The learner picks between them and fits the rule, but did not invent the shape language.`,
+  `“Track all but two” is extrapolated from 4 and 5 wires; it is checked at 6 by search and scored up to 24, not proved for all sizes.`,
+  `The world is easy on purpose: its word problem is in P and the answer existed. This shows a machine can recover a normalizer from search; it says nothing about NP-hard worlds.`,
+  `Finite-state only: on the free group, where reduction is easy but no finite machine exists, it reports that the exploration never closes.`,
+];
+document.getElementById("learned").innerHTML=learned.map(x=>`<li>${x}</li>`).join("");
+document.getElementById("supplied").innerHTML=supplied.map(x=>`<li>${x}</li>`).join("");
+</script>
+</body>
+</html>
