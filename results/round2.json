@@ -1,0 +1,289 @@
+{
+ "part_a": [
+  {
+   "name": "A1: one movable bit (Astra exp 2a)",
+   "span_dims": [
+    5,
+    6,
+    2,
+    0
+   ],
+   "longest_term_full": 3,
+   "longest_term_lamp_stream": 2,
+   "cpu_s": 0.0
+  },
+  {
+   "name": "A2: two movable bits (Astra exp 2b)",
+   "span_dims": [
+    6,
+    12,
+    11,
+    5,
+    1,
+    0
+   ],
+   "longest_term_full": 5,
+   "longest_term_lamp_stream": 3,
+   "cpu_s": 0.001
+  },
+  {
+   "name": "A3: three movable, gates up to pairs",
+   "span_dims": [
+    10,
+    28,
+    35,
+    22,
+    7,
+    1,
+    0
+   ],
+   "longest_term_full": 6,
+   "longest_term_lamp_stream": 3,
+   "cpu_s": 0.005
+  },
+  {
+   "name": "A4: three movable, gates up to triples",
+   "span_dims": [
+    11,
+    34,
+    50,
+    42,
+    22,
+    7,
+    1,
+    0
+   ],
+   "longest_term_full": 7,
+   "longest_term_lamp_stream": 4,
+   "cpu_s": 0.008
+  },
+  {
+   "name": "B1: + one conditional switch move",
+   "span_dims": [
+    7,
+    14,
+    14,
+    10,
+    6,
+    3,
+    1,
+    0
+   ],
+   "longest_term_full": 7,
+   "longest_term_lamp_stream": 4,
+   "cpu_s": 0.001
+  },
+  {
+   "name": "B2: + conditional moves both ways",
+   "span_dims": [
+    8,
+    18,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22
+   ],
+   "longest_term_full": null,
+   "longest_term_lamp_stream": null,
+   "cpu_s": 0.016
+  },
+  {
+   "name": "C: + a switch move that reads the lamp",
+   "span_dims": [
+    9,
+    26,
+    43,
+    48,
+    49,
+    49
+   ],
+   "longest_term_full": null,
+   "longest_term_lamp_stream": null,
+   "cpu_s": 0.004
+  },
+  {
+   "name": "D: three switches, all conditional moves, triple gates",
+   "span_dims": [
+    17,
+    63,
+    95,
+    103,
+    103
+   ],
+   "longest_term_full": null,
+   "longest_term_lamp_stream": null,
+   "cpu_s": 0.022
+  }
+ ],
+ "part_b": [
+  {
+   "switches": 3,
+   "board": "lamp gates only (Astra's family)",
+   "buttons": 10,
+   "shape_fits": true,
+   "stream_bits": 16,
+   "reader_state_bits": 20,
+   "exact_8": "50/50",
+   "exact_64": "50/50",
+   "exact_256": "50/50"
+  },
+  {
+   "switches": 3,
+   "board": "+ switches moving each other",
+   "buttons": 13,
+   "shape_fits": true,
+   "stream_bits": 16,
+   "reader_state_bits": 20,
+   "exact_8": "50/50",
+   "exact_64": "50/50",
+   "exact_256": "50/50"
+  },
+  {
+   "switches": 3,
+   "board": "+ all conditional moves, triple gates",
+   "buttons": 17,
+   "shape_fits": true,
+   "stream_bits": 16,
+   "reader_state_bits": 20,
+   "exact_8": "50/50",
+   "exact_64": "50/50",
+   "exact_256": "50/50"
+  },
+  {
+   "switches": 4,
+   "board": "lamp gates only (Astra's family)",
+   "buttons": 15,
+   "shape_fits": true,
+   "stream_bits": 32,
+   "reader_state_bits": 35,
+   "exact_8": "50/50",
+   "exact_64": "50/50",
+   "exact_256": "50/50"
+  },
+  {
+   "switches": 4,
+   "board": "+ switches moving each other",
+   "buttons": 19,
+   "shape_fits": true,
+   "stream_bits": 32,
+   "reader_state_bits": 35,
+   "exact_8": "50/50",
+   "exact_64": "50/50",
+   "exact_256": "50/50"
+  },
+  {
+   "switches": 4,
+   "board": "+ all conditional moves, triple gates",
+   "buttons": 31,
+   "shape_fits": true,
+   "stream_bits": 32,
+   "reader_state_bits": 35,
+   "exact_8": "50/50",
+   "exact_64": "50/50",
+   "exact_256": "50/50"
+  },
+  {
+   "switches": 6,
+   "board": "lamp gates only (Astra's family)",
+   "buttons": 28,
+   "shape_fits": true,
+   "stream_bits": 128,
+   "reader_state_bits": 84,
+   "exact_8": "50/50",
+   "exact_64": "50/50",
+   "exact_256": "50/50"
+  },
+  {
+   "switches": 6,
+   "board": "+ switches moving each other",
+   "buttons": 34,
+   "shape_fits": true,
+   "stream_bits": 128,
+   "reader_state_bits": 84,
+   "exact_8": "50/50",
+   "exact_64": "50/50",
+   "exact_256": "50/50"
+  },
+  {
+   "switches": 6,
+   "board": "+ all conditional moves, triple gates",
+   "buttons": 78,
+   "shape_fits": true,
+   "stream_bits": 128,
+   "reader_state_bits": 84,
+   "exact_8": "50/50",
+   "exact_64": "50/50",
+   "exact_256": "50/50"
+  },
+  {
+   "switches": 8,
+   "board": "lamp gates only (Astra's family)",
+   "buttons": 45,
+   "shape_fits": true,
+   "stream_bits": 512,
+   "reader_state_bits": 165,
+   "exact_8": "50/50",
+   "exact_64": "50/50",
+   "exact_256": "50/50"
+  },
+  {
+   "switches": 8,
+   "board": "+ switches moving each other",
+   "buttons": 53,
+   "shape_fits": true,
+   "stream_bits": 512,
+   "reader_state_bits": 165,
+   "exact_8": "50/50",
+   "exact_64": "50/50",
+   "exact_256": "50/50"
+  },
+  {
+   "switches": 8,
+   "board": "+ all conditional moves, triple gates",
+   "buttons": 157,
+   "shape_fits": true,
+   "stream_bits": 512,
+   "reader_state_bits": 165,
+   "exact_8": "50/50",
+   "exact_64": "50/50",
+   "exact_256": "50/50"
+  }
+ ],
+ "part_b_lamp_reading": {
+  "T0,L>1": "switch move depends on the lamp"
+ }
+}

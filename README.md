@@ -135,6 +135,7 @@ python audit.py    # independent check with ground-truth permutations
 ## Rounds
 
 - [Round 1 · How deep must the interaction rules go?](ROUND1.md) — the board's own machine gives the depth Astra's reader needs, and where no depth exists.
+- [Round 2 · When can a subsequence reader close?](ROUND2.md) — exact term length for Astra's reader (2 and 3, matching its experiments); an affine-substitution reader for the boards where no subsequence reader ever closes.
 
 ## Next
 
